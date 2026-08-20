@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ==========================================================================
+     SEO — os textos com "Sua Cidade" são preenchidos automaticamente pelo JS
+     a partir de dados.js. Ajuste apenas lá.
+     ========================================================================== -->
+<title>Imóveis à venda e para alugar em Sua Cidade | Sua Imobiliária</title>
+<meta name="description" content="Casas, apartamentos, terrenos e salas comerciais à venda e para alugar em Sua Cidade. Atendimento direto pelo WhatsApp com corretor credenciado.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://exemplo.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Imóveis à venda e para alugar em Sua Cidade">
+<meta property="og:description" content="Casas, apartamentos, terrenos e salas comerciais. Fale direto com um corretor pelo WhatsApp.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Sua Imobiliária">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. TOKENS — mude as cores em dados.js (CONFIG.cores); elas entram aqui via JS
+   ========================================================================== */
+:root{
+  --tinta:#16130f;
+  --creme:#faf8f4;
+  --latao:#a37e4c;
+
+  --superficie:#ffffff;
+  --superficie-2:#f2eee7;
+  --texto:#16130f;
+  --texto-suave:#6b6155;
+  /* o latão claro só atinge 3.5:1 sobre o creme; para texto pequeno em fundo
+     claro usamos a versão escurecida, que passa em 4.9:1 */
+  --latao-texto:#8a6636;
+  --borda:rgba(22,19,15,.12);
+  --borda-forte:rgba(22,19,15,.22);
+  --zap:#25d366;
+
+  --display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --corpo:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+
+  --r-p:6px;    /* raio pequeno  */
+  --r-g:16px;   /* raio grande   */
+
+  --e-1:0 1px 2px rgba(22,19,15,.06);
+  --e-2:0 6px 24px -8px rgba(22,19,15,.18);
+  --e-3:0 24px 60px -20px rgba(22,19,15,.30);
+
+  --container:1240px;
+  --t:.35s cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--corpo);
+  background:var(--creme);
+  color:var(--texto);
+  line-height:1.6;
+  overflow-x:hidden;
+  font-size:16px;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+ul{list-style:none}
+
+:focus-visible{outline:2px solid var(--latao);outline-offset:3px;border-radius:2px}
+
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:24px}
+
+/* tipografia -------------------------------------------------------------- */
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.4vw,5rem)}
+h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+h3{font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:-.01em}
+p{text-wrap:pretty}
+.rotulo{
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--latao-texto);display:inline-block;
+}
+/* sobre fundo escuro o latão claro tem contraste de sobra (4.98:1) */
+.hero-conteudo .rotulo,.faixa .rotulo{color:var(--latao)}
+.lead{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--texto-suave);max-width:62ch}
+.num{font-variant-numeric:tabular-nums}
+
+/* botões ------------------------------------------------------------------ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:48px;padding:14px 26px;border-radius:100px;
+  font-size:.92rem;font-weight:500;letter-spacing:.01em;
+  transition:transform var(--t),background var(--t),color var(--t),box-shadow var(--t),border-color var(--t);
+  border:1px solid transparent;text-align:center;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-escuro{background:var(--tinta);color:var(--creme);box-shadow:var(--e-1)}
+.btn-escuro:hover{box-shadow:var(--e-2)}
+.btn-claro{background:var(--creme);color:var(--tinta)}
+.btn-linha{border-color:var(--borda-forte);color:var(--texto)}
+.btn-linha:hover{border-color:var(--tinta);background:var(--tinta);color:var(--creme)}
+.btn-linha-claro{border-color:rgba(250,248,244,.4);color:var(--creme)}
+.btn-linha-claro:hover{background:var(--creme);color:var(--tinta)}
+.btn-zap{background:var(--zap);color:#06301a;font-weight:700}
+.btn-zap:hover{box-shadow:0 10px 30px -8px rgba(37,211,102,.6)}
+.btn-bloco{width:100%}
+
+/* ==========================================================================
+   2. BARRA DE DEMONSTRAÇÃO
+   ========================================================================== */
+.barra-demo{
+  background:var(--tinta);color:#cdc3b4;
+  font-size:.74rem;letter-spacing:.04em;text-align:center;
+  padding:8px 16px;position:relative;z-index:120;
+}
+.barra-demo strong{color:var(--latao);font-weight:700}
+
+/* ==========================================================================
+   3. CABEÇALHO
+   ========================================================================== */
+.cabecalho{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,248,244,0);
+  transition:background var(--t),box-shadow var(--t),border-color var(--t);
+  border-bottom:1px solid transparent;
+}
+.cabecalho.solido{
+  background:rgba(250,248,244,.92);
+  backdrop-filter:blur(12px);
+  border-bottom-color:var(--borda);
+  box-shadow:var(--e-1);
+}
+.cab-interno{display:flex;align-items:center;gap:28px;min-height:78px}
+
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0;min-height:44px}
+.logo-marca{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--tinta);color:var(--creme);
+  display:grid;place-items:center;
+  font-family:var(--display);font-size:1.05rem;letter-spacing:.02em;
+  flex-shrink:0;
+}
+.logo-nome{font-family:var(--display);font-size:1.22rem;line-height:1.05;letter-spacing:-.01em}
+.logo-creci{display:block;font-family:var(--corpo);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texto-suave);font-weight:500}
+
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{font-size:.93rem;position:relative;padding:6px 0;color:var(--texto)}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;
+  background:var(--tinta);transition:width var(--t);
+}
+.nav a:hover::after,.nav a:focus-visible::after{width:100%}
+
+.cab-acoes{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav+.cab-acoes{margin-left:0}
+
+.btn-fav{
+  position:relative;width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;border:1px solid var(--borda);
+  transition:border-color var(--t),background var(--t);
+}
+.btn-fav:hover{border-color:var(--tinta)}
+.btn-fav svg{width:19px;height:19px}
+.fav-contador{
+  position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;
+  background:var(--latao);color:#fff;border-radius:100px;
+  font-size:.66rem;font-weight:700;display:none;place-items:center;
+}
+.fav-contador.ativo{display:grid}
+
+.abrir-menu{display:none;width:46px;height:46px;flex-shrink:0;border:1px solid var(--borda);border-radius:50%;place-items:center}
+.abrir-menu svg{width:20px;height:20px}
+
+/* menu mobile */
+.menu-mob{
+  position:fixed;inset:0;z-index:110;background:var(--creme);
+  padding:24px;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform var(--t);
+  visibility:hidden;
+}
+.menu-mob.aberto{transform:translateX(0);visibility:visible}
+.menu-mob-topo{display:flex;justify-content:flex-end;margin-bottom:22px}
+.menu-mob-topo button{width:46px;height:46px;border:1px solid var(--borda);border-radius:50%;display:grid;place-items:center}
+.menu-mob nav{display:flex;flex-direction:column}
+.menu-mob nav a{
+  font-family:var(--display);font-size:2rem;padding:14px 0;
+  border-bottom:1px solid var(--borda);
+}
+.menu-mob .btn{margin-top:26px}
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+.hero{position:relative;padding-top:44px}
+.hero-palco{
+  position:relative;border-radius:var(--r-g);overflow:hidden;
+  min-height:min(74vh,620px);display:flex;align-items:flex-end;
+  background:var(--tinta);
+}
+.hero-palco>svg,.hero-palco>img,.hero-palco>div>svg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+/* parallax discreto: a arte do hero desloca menos que a rolagem.
+   O deslocamento é aplicado por JS e desligado em movimento reduzido. */
+#heroArte{position:absolute;inset:-8% 0 -8%;will-change:transform}
+.hero-veu{
+  position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(12,10,8,.86) 0%,rgba(12,10,8,.62) 46%,rgba(12,10,8,.18) 100%);
+}
+.hero-conteudo{position:relative;padding:clamp(30px,5vw,64px);max-width:760px;color:var(--creme)}
+.hero-conteudo .rotulo{color:var(--latao)}
+.hero h1{color:#fffdf9;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--latao)}
+.hero-conteudo p{color:#e3dbcd;max-width:46ch;font-size:clamp(.98rem,1.5vw,1.12rem)}
+
+/* buscador — encaixa sobrepondo a base do hero (composição assimétrica) */
+.busca{
+  position:relative;z-index:5;
+  margin:-56px auto 0;max-width:calc(var(--container) - 60px);
+  background:var(--superficie);border:1px solid var(--borda);
+  border-radius:var(--r-g);box-shadow:var(--e-3);
+  padding:22px;
+}
+.busca-grade{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:end}
+.busca-grade>.btn{grid-column:1/-1;justify-self:end;min-width:230px}
+.campo{display:flex;flex-direction:column;gap:7px;min-width:0}
+.campo label{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--texto-suave)}
+.campo select,.campo input{
+  width:100%;min-height:46px;padding:11px 13px;
+  background:var(--superficie-2);border:1px solid transparent;border-radius:var(--r-p);
+  font-size:.92rem;transition:border-color var(--t),background var(--t);
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6155' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;background-size:15px;
+  padding-right:34px;
+}
+.campo input{background-image:none;padding-right:13px}
+
+/* botão que abre os filtros no celular — no desktop ele não existe */
+.abrir-filtros{display:none}
+.busca-topo{display:none}
+.campo select:hover,.campo input:hover{border-color:var(--borda-forte)}
+.campo select:focus,.campo input:focus{outline:none;border-color:var(--tinta);background:var(--superficie)}
+
+/* ==========================================================================
+   5. SEÇÕES
+   ========================================================================== */
+section{padding:clamp(64px,9vw,120px) 0}
+section.compacta{padding:clamp(48px,6vw,80px) 0}
+.cab-secao{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.cab-secao h2{margin-top:10px}
+.cab-secao-txt{max-width:640px}
+
+/* ---- vitrine ------------------------------------------------------------ */
+.filtros-ativos{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:24px;min-height:34px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:100px;background:var(--superficie-2);
+  font-size:.8rem;border:1px solid var(--borda);
+}
+.chip button{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--borda);font-size:.72rem;line-height:1}
+.chip button:hover{background:var(--tinta);color:var(--creme)}
+.contagem{font-size:.86rem;color:var(--texto-suave)}
+.limpar{font-size:.82rem;text-decoration:underline;text-underline-offset:3px;color:var(--texto-suave)}
+.limpar:hover{color:var(--texto)}
+
+.barra-lista{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.barra-lista-dir{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.alternador{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 15px;
+  border:1px solid var(--borda);border-radius:100px;font-size:.83rem;min-height:44px;
+  transition:border-color var(--t),background var(--t),color var(--t);
+}
+.alternador svg{width:15px;height:15px}
+.alternador[aria-pressed="true"]{background:var(--tinta);color:var(--creme);border-color:var(--tinta)}
+.ordenar{
+  min-height:44px;padding:9px 32px 9px 14px;border-radius:100px;
+  border:1px solid var(--borda);background:transparent;font-size:.83rem;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6155' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:14px;
+}
+
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+.card{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--superficie);border:1px solid var(--borda);
+  border-radius:var(--r-g);overflow:hidden;
+  transition:transform var(--t),box-shadow var(--t),border-color var(--t);
+  animation:surgir .5s cubic-bezier(.22,.61,.36,1) both;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--e-3);border-color:var(--borda-forte)}
+@keyframes surgir{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Reveal ao entrar no viewport.
+   O conteúdo nasce VISÍVEL; o JS só esconde o que está abaixo da dobra e
+   apenas se houver IntersectionObserver. Se o script falhar, o site aparece
+   normalmente em vez de ficar em branco. */
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.anima{opacity:0;transform:translateY(20px)}
+.reveal.anima.visivel{opacity:1;transform:none}
+
+.card-foto{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--superficie-2)}
+.card-foto svg{width:100%;height:100%;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.card:hover .card-foto svg{transform:scale(1.045)}
+.card-selos{position:absolute;top:14px;left:14px;display:flex;gap:7px;flex-wrap:wrap}
+.selo{
+  padding:6px 12px;border-radius:100px;font-size:.68rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;background:rgba(250,248,244,.94);color:var(--tinta);
+  backdrop-filter:blur(6px);
+}
+.selo-venda{background:var(--tinta);color:var(--creme)}
+.selo-destaque{background:var(--latao);color:#fff}
+
+.btn-coracao{
+  position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+  background:rgba(250,248,244,.94);backdrop-filter:blur(6px);
+  display:grid;place-items:center;transition:transform var(--t),background var(--t);
+}
+.btn-coracao:hover{transform:scale(1.1)}
+.btn-coracao svg{width:19px;height:19px;fill:none;stroke:var(--tinta);stroke-width:1.7;transition:fill .2s,stroke .2s}
+.btn-coracao[aria-pressed="true"] svg{fill:#d1493f;stroke:#d1493f;animation:pulo .32s ease}
+@keyframes pulo{0%{transform:scale(1)}45%{transform:scale(1.32)}100%{transform:scale(1)}}
+
+.card-corpo{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;gap:12px}
+.card-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card-preco{font-family:var(--display);font-size:1.55rem;letter-spacing:-.01em;white-space:nowrap}
+.card-preco small{font-family:var(--corpo);font-size:.74rem;color:var(--texto-suave);letter-spacing:0}
+.card-cod{font-size:.68rem;letter-spacing:.1em;color:var(--texto-suave);text-transform:uppercase;white-space:nowrap}
+.card h3{font-size:1.06rem;font-family:var(--corpo);font-weight:500;line-height:1.4;letter-spacing:0}
+.card-local{display:flex;align-items:center;gap:6px;font-size:.86rem;color:var(--texto-suave)}
+.card-local svg{width:14px;height:14px;flex-shrink:0}
+.card-specs{
+  display:flex;flex-wrap:wrap;gap:14px;padding-top:14px;margin-top:auto;
+  border-top:1px solid var(--borda);font-size:.82rem;color:var(--texto-suave);
+}
+.spec{display:flex;align-items:center;gap:6px}
+.spec svg{width:15px;height:15px;flex-shrink:0;opacity:.75}
+.card-acao{margin-top:14px}
+
+.vazio{
+  grid-column:1/-1;text-align:center;padding:70px 24px;
+  border:1px dashed var(--borda-forte);border-radius:var(--r-g);
+}
+.vazio h3{font-family:var(--corpo);font-weight:500;font-size:1.1rem;margin-bottom:8px}
+.vazio p{color:var(--texto-suave);font-size:.92rem;margin-bottom:20px}
+
+/* ---- imóvel em destaque (composição maior, fora da grade) --------------- */
+.destaque{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:0;
+  background:var(--superficie);border:1px solid var(--borda);
+  border-radius:var(--r-g);overflow:hidden;box-shadow:var(--e-2);
+}
+.destaque-foto{position:relative;overflow:hidden;min-height:400px;background:var(--superficie-2)}
+.destaque-foto svg{width:100%;height:100%;position:absolute;inset:0;transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.destaque:hover .destaque-foto svg{transform:scale(1.04)}
+.destaque-corpo{padding:clamp(28px,3.6vw,50px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.destaque-corpo h3{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.015em}
+.destaque-preco{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.02em}
+.destaque-preco small{font-family:var(--corpo);font-size:.8rem;color:var(--texto-claro,var(--texto-suave));letter-spacing:0}
+.destaque .card-specs{margin-top:0}
+.destaque-acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+
+/* ---- categorias por tipo ------------------------------------------------ */
+.categorias{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.categoria{
+  display:flex;align-items:center;gap:15px;padding:22px 24px;
+  background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-g);
+  text-align:left;min-height:44px;
+  transition:transform var(--t),border-color var(--t),box-shadow var(--t);
+}
+.categoria:hover{transform:translateY(-4px);border-color:var(--borda-forte);box-shadow:var(--e-2)}
+.categoria-icone{width:44px;height:44px;flex-shrink:0;border-radius:10px;background:var(--superficie-2);display:grid;place-items:center}
+.categoria-icone svg{width:21px;height:21px;stroke:var(--cor-primaria,var(--tinta));fill:none;stroke-width:1.5}
+.categoria strong{display:block;font-family:var(--corpo);font-weight:600;font-size:.98rem}
+.categoria span{font-size:.8rem;color:var(--texto-suave)}
+
+/* ---- contador animado (usa número real do catálogo) -------------------- */
+.contador{font-variant-numeric:tabular-nums}
+
+/* ---- regiões (faixa horizontal, evita mais uma grade de cards) ---------- */
+.regioes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.regiao{
+  position:relative;overflow:hidden;border-radius:var(--r-g);
+  aspect-ratio:3/4;display:flex;align-items:flex-end;
+  background:var(--tinta);text-align:left;
+  transition:transform var(--t);
+}
+.regiao:hover{transform:translateY(-5px)}
+.regiao svg{position:absolute;inset:0;width:100%;height:100%}
+.regiao::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,8,.88),rgba(12,10,8,.06) 62%)}
+.regiao-txt{position:relative;z-index:2;padding:20px;color:var(--creme)}
+.regiao-txt strong{display:block;font-family:var(--display);font-size:1.3rem;font-weight:400;letter-spacing:-.01em}
+.regiao-txt span{font-size:.78rem;color:#cdc3b4}
+
+/* ---- sobre (composição assimétrica) ------------------------------------- */
+.sobre-grade{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px);align-items:center}
+.sobre-arte{position:relative;border-radius:var(--r-g);overflow:hidden;aspect-ratio:4/5;background:var(--superficie-2)}
+.sobre-arte svg{width:100%;height:100%}
+.sobre-selo{
+  position:absolute;right:-14px;bottom:26px;z-index:2;
+  background:var(--tinta);color:var(--creme);border-radius:var(--r-g);
+  padding:18px 24px;box-shadow:var(--e-3);max-width:200px;
+}
+.sobre-selo strong{display:block;font-family:var(--display);font-size:2rem;line-height:1;color:var(--latao)}
+.sobre-selo span{font-size:.74rem;color:#cdc3b4;letter-spacing:.05em}
+.sobre-texto p+p{margin-top:16px}
+.sobre-nota{
+  margin-top:22px;padding:14px 18px;border-left:2px solid var(--latao);
+  background:var(--superficie-2);border-radius:0 var(--r-p) var(--r-p) 0;
+  font-size:.85rem;color:var(--texto-suave);
+}
+
+/* ---- diferenciais (lista editorial numerada, não fileira de cards) ------ */
+.motivos{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--borda);border:1px solid var(--borda);border-radius:var(--r-g);overflow:hidden}
+.motivo{background:var(--creme);padding:clamp(26px,3.4vw,42px);display:flex;gap:22px;transition:background var(--t)}
+.motivo:hover{background:var(--superficie)}
+.motivo-num{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--latao);flex-shrink:0;width:52px}
+.motivo h3{font-family:var(--corpo);font-size:1.05rem;font-weight:700;letter-spacing:0;margin-bottom:9px}
+.motivo p{font-size:.92rem;color:var(--texto-suave)}
+
+/* ---- faixa proprietários ------------------------------------------------ */
+.faixa{background:var(--tinta);color:var(--creme);border-radius:var(--r-g);padding:clamp(38px,6vw,76px);position:relative;overflow:hidden}
+.faixa::before{
+  content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(163,126,76,.34),transparent 68%);
+}
+.faixa-grade{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.faixa h2{color:#fffdf9}
+.faixa p{color:#cdc3b4;margin-top:14px;max-width:52ch}
+.faixa-acoes{display:flex;flex-direction:column;gap:12px}
+
+/* ---- contato ------------------------------------------------------------ */
+.contato-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,64px);align-items:start}
+.form{display:grid;gap:16px}
+.form-linha{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--texto-suave);display:block;margin-bottom:7px}
+.form input,.form textarea,.form select{
+  width:100%;min-height:48px;padding:13px 15px;background:var(--superficie);
+  border:1px solid var(--borda);border-radius:var(--r-p);font-size:.94rem;
+  transition:border-color var(--t),box-shadow var(--t);
+}
+.form textarea{min-height:124px;resize:vertical;line-height:1.6}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(22,19,15,.07)}
+.form-nota{font-size:.78rem;color:var(--texto-suave)}
+
+.contato-lista{display:grid;gap:2px;background:var(--borda);border:1px solid var(--borda);border-radius:var(--r-g);overflow:hidden;margin-bottom:20px}
+.contato-item{background:var(--creme);padding:18px 22px;display:flex;gap:15px;align-items:flex-start;transition:background var(--t)}
+.contato-item:hover{background:var(--superficie)}
+.contato-icone{width:38px;height:38px;border-radius:50%;background:var(--superficie-2);display:grid;place-items:center;flex-shrink:0}
+.contato-icone svg{width:17px;height:17px;stroke:var(--latao)}
+.contato-item strong{display:block;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--texto-suave);margin-bottom:3px;font-weight:700}
+.contato-item span,.contato-item a{font-size:.95rem}
+.contato-item a:hover{color:var(--latao)}
+
+.mapa{
+  position:relative;border-radius:var(--r-g);overflow:hidden;aspect-ratio:16/10;
+  border:1px solid var(--borda);background:var(--superficie-2);
+}
+.mapa svg{width:100%;height:100%}
+.mapa-sobre{
+  position:absolute;inset:auto 14px 14px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;
+  background:rgba(250,248,244,.95);backdrop-filter:blur(8px);
+  border-radius:var(--r-p);padding:12px 16px;flex-wrap:wrap;
+}
+.mapa-sobre p{font-size:.78rem;color:var(--texto-suave)}
+
+/* ==========================================================================
+   6. RODAPÉ
+   ========================================================================== */
+.rodape{background:var(--tinta);color:#b9ae9d;padding:70px 0 26px;margin-top:20px}
+.rodape-grade{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:38px;padding-bottom:38px;border-bottom:1px solid rgba(250,248,244,.14)}
+.rodape .logo-marca{background:var(--creme);color:var(--tinta)}
+.rodape .logo-nome{color:#fffdf9}
+.rodape .logo-creci{color:#8f8474}
+.rodape-sobre{margin-top:16px;font-size:.87rem;max-width:34ch}
+.rodape h4{font-family:var(--corpo);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#fffdf9;margin-bottom:16px;font-weight:700}
+.rodape li{font-size:.88rem}
+/* padding vertical no lugar de margem: mantém a altura da coluna parecida e
+   leva o alvo de toque de 18px para 44px */
+.rodape li a,.rodape li>span{display:inline-block;padding:13px 0;line-height:1.3}
+.rodape a:hover{color:var(--latao)}
+.redes{display:flex;gap:10px;margin-top:18px}
+.redes a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,248,244,.22);display:grid;place-items:center;transition:background var(--t),border-color var(--t),color var(--t)}
+.redes a:hover{background:var(--creme);color:var(--tinta);border-color:var(--creme)}
+.redes svg{width:17px;height:17px}
+.rodape-fim{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:.76rem;color:#8f8474}
+
+/* ==========================================================================
+   7. DETALHE DO IMÓVEL
+   ========================================================================== */
+.detalhe{
+  position:fixed;inset:0;z-index:200;background:var(--creme);
+  overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:opacity var(--t),transform var(--t),visibility var(--t);
+}
+.detalhe.aberto{opacity:1;visibility:visible;transform:none}
+.detalhe-barra{
+  position:sticky;top:0;z-index:10;background:rgba(250,248,244,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--borda);
+}
+.detalhe-barra-int{display:flex;align-items:center;gap:16px;min-height:70px}
+.voltar{display:inline-flex;align-items:center;gap:9px;font-size:.9rem;min-height:44px}
+.voltar svg{width:17px;height:17px}
+.voltar:hover{color:var(--latao)}
+.detalhe-barra .btn{margin-left:auto}
+
+.galeria{display:grid;grid-template-columns:1fr 300px;gap:14px;margin:26px 0 40px}
+.galeria-principal{position:relative;border-radius:var(--r-g);overflow:hidden;aspect-ratio:16/11;background:var(--superficie-2)}
+.galeria-principal svg{width:100%;height:100%}
+.galeria-nota{
+  position:absolute;left:14px;bottom:14px;
+  background:rgba(250,248,244,.94);backdrop-filter:blur(6px);
+  padding:7px 13px;border-radius:100px;font-size:.7rem;color:var(--texto-suave);
+}
+.galeria-principal{touch-action:pan-y;cursor:grab}
+.galeria-principal:active{cursor:grabbing}
+.galeria-dica{
+  position:absolute;right:14px;bottom:14px;display:none;
+  background:rgba(250,248,244,.94);backdrop-filter:blur(6px);
+  padding:7px 13px;border-radius:100px;font-size:.7rem;color:var(--texto-suave);
+}
+.galeria-miniaturas{display:grid;grid-template-rows:repeat(3,1fr);gap:14px}
+.mini{border-radius:var(--r-p);overflow:hidden;border:2px solid transparent;background:var(--superficie-2);transition:border-color var(--t),opacity var(--t);opacity:.72;aspect-ratio:4/3}
+.mini svg{width:100%;height:100%}
+.mini:hover{opacity:1}
+.mini[aria-current="true"]{border-color:var(--tinta);opacity:1}
+
+.detalhe-grade{display:grid;grid-template-columns:1fr 366px;gap:clamp(28px,4vw,56px);align-items:start;padding-bottom:80px}
+.detalhe-cab{padding-bottom:26px;border-bottom:1px solid var(--borda);margin-bottom:26px}
+.detalhe-cab h1{font-size:clamp(1.8rem,3.4vw,2.7rem);margin:12px 0 10px}
+.detalhe-end{display:flex;align-items:center;gap:8px;color:var(--texto-suave);font-size:.94rem}
+.detalhe-end svg{width:16px;height:16px}
+
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:2px;background:var(--borda);border:1px solid var(--borda);border-radius:var(--r-g);overflow:hidden;margin-bottom:34px}
+.ficha-item{background:var(--creme);padding:19px 16px;text-align:center}
+.ficha-item strong{display:block;font-family:var(--display);font-size:1.7rem;line-height:1}
+.ficha-item span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave)}
+
+.bloco{margin-bottom:34px}
+.bloco h2{font-size:1.35rem;margin-bottom:14px}
+.bloco p{color:var(--texto-suave)}
+.comodidades{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px}
+.comodidade{display:flex;align-items:center;gap:11px;font-size:.92rem;padding:11px 15px;background:var(--superficie);border:1px solid var(--borda);border-radius:var(--r-p)}
+.comodidade svg{width:15px;height:15px;stroke:var(--latao);flex-shrink:0}
+
+.painel{
+  position:sticky;top:96px;background:var(--superficie);
+  border:1px solid var(--borda);border-radius:var(--r-g);
+  padding:26px;box-shadow:var(--e-2);
+}
+.painel-preco{font-family:var(--display);font-size:2.5rem;line-height:1;letter-spacing:-.02em}
+.painel-preco small{font-family:var(--corpo);font-size:.78rem;color:var(--texto-suave);letter-spacing:0}
+.painel-custos{display:grid;gap:8px;margin:18px 0;padding:16px 0;border-block:1px solid var(--borda);font-size:.86rem}
+.painel-custos div{display:flex;justify-content:space-between;gap:12px}
+.painel-custos span:last-child{color:var(--texto-suave)}
+.painel-acoes{display:grid;gap:10px;margin-top:18px}
+.painel-cod{text-align:center;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-suave);margin-top:16px}
+
+/* ==========================================================================
+   8. WHATSAPP FLUTUANTE
+   ========================================================================== */
+.zap-flutua{
+  position:fixed;right:20px;bottom:20px;z-index:150;
+  display:flex;align-items:center;gap:11px;
+  height:58px;padding:0 20px;border-radius:100px;
+  background:var(--zap);color:#06301a;font-weight:700;font-size:.9rem;
+  box-shadow:0 12px 34px -8px rgba(37,211,102,.62);
+  transition:transform var(--t),box-shadow var(--t);
+}
+.zap-flutua:hover{transform:translateY(-3px) scale(1.02)}
+.zap-flutua svg{width:24px;height:24px;flex-shrink:0}
+
+/* ==========================================================================
+   9. RESPONSIVO
+   ========================================================================== */
+@media (max-width:1080px){
+  .busca-grade{grid-template-columns:repeat(3,1fr)}
+  .busca-grade>.btn{grid-column:1/-1;width:100%;justify-self:stretch}
+  .destaque{grid-template-columns:1fr}
+  /* min-height junto com aspect-ratio faz a largura ser calculada a partir da
+     altura (280 x 1.6 = 448px) e estourar a tela: a proporção manda sozinha */
+  .destaque-foto{min-height:0;aspect-ratio:16/10}
+  .categorias{grid-template-columns:repeat(2,1fr)}
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .regioes{grid-template-columns:repeat(2,1fr)}
+  .detalhe-grade{grid-template-columns:1fr}
+  .painel{position:static}
+  .galeria{grid-template-columns:1fr}
+  .galeria-miniaturas{grid-template-rows:none;grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .abrir-menu{display:grid}
+  .sobre-grade,.contato-grade,.faixa-grade{grid-template-columns:1fr}
+  .sobre-arte{max-width:440px;aspect-ratio:4/3}
+  .sobre-selo{right:14px}
+  .motivos{grid-template-columns:1fr}
+  .rodape-grade{grid-template-columns:1fr 1fr}
+  .rodape-marca{grid-column:1/-1}
+}
+@media (max-width:640px){
+  /* em telas estreitas o CTA de texto espremia os botões de ícone abaixo de
+     44px; o botão flutuante de WhatsApp já cobre essa ação */
+  .cab-acoes .btn-escuro{display:none}
+  /* filtros recolhidos: 6 campos empilhados empurravam a vitrine para muito
+     abaixo da dobra no celular */
+  .busca-topo{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    min-height:52px;padding:14px 16px;border-radius:var(--r-p);
+    background:var(--superficie-2);font-weight:600;font-size:.95rem;
+  }
+  .busca-topo>span{display:flex;align-items:center;gap:10px}
+  .busca-topo .seta{transition:transform var(--t)}
+  .busca-topo[aria-expanded="true"] .seta{transform:rotate(180deg)}
+  .busca-topo[aria-expanded="true"]{margin-bottom:14px}
+  .busca-grade{display:none}
+  .busca-grade.aberto{display:grid}
+  .galeria-dica{display:block}
+  .categorias{grid-template-columns:1fr;gap:12px}
+  .hero{padding-top:16px}
+  .container{padding-inline:18px}
+  .hero-palco{min-height:auto;padding-block:60px 20px;border-radius:var(--r-p)}
+  .busca{margin-top:-24px;padding:18px;max-width:none;width:calc(100% - 36px)}
+  .busca-grade{grid-template-columns:1fr;gap:12px}
+  .grade{grid-template-columns:1fr;gap:20px}
+  .regioes{grid-template-columns:1fr 1fr;gap:12px}
+  .regiao{aspect-ratio:1/1}
+  .form-linha{grid-template-columns:1fr}
+  .rodape-grade{grid-template-columns:1fr}
+  .zap-flutua{right:14px;bottom:14px;height:54px;padding:0 17px;font-size:.85rem}
+  .detalhe-barra .btn span{display:none}
+  .ficha{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ==========================================================================
+   10. MOVIMENTO REDUZIDO
+   ========================================================================== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* utilitário para leitores de tela */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pular{position:absolute;left:-999px;top:8px;z-index:300;background:var(--tinta);color:var(--creme);padding:12px 20px;border-radius:var(--r-p)}
+.pular:focus{left:8px}
+</style>
+</head>
+<body>
+
+<a href="#vitrine" class="pular">Pular para os imóveis</a>
+
+<div class="barra-demo">
+  <strong>SITE DE DEMONSTRAÇÃO</strong> — imóveis, valores e dados de contato são fictícios, criados apenas para exibir o modelo.
+</div>
+
+<!-- ====================== CABEÇALHO ====================== -->
+<header class="cabecalho" id="cabecalho">
+  <div class="container cab-interno">
+    <a href="#topo" class="logo" aria-label="Início">
+      <span class="logo-marca" data-sigla></span>
+      <span>
+        <span class="logo-nome" data-nome></span>
+        <span class="logo-creci" data-creci></span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="#vitrine" data-filtro-rapido="venda">Comprar</a>
+      <a href="#vitrine" data-filtro-rapido="aluguel">Alugar</a>
+      <a href="#vitrine">Imóveis</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="cab-acoes">
+      <button class="btn-fav" id="btnFavoritos" aria-pressed="false" aria-label="Ver apenas meus favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21.2l7.7-7.8 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+        <span class="fav-contador" id="favContador">0</span>
+      </button>
+      <a class="btn btn-escuro zap-link" data-msg-generica>Falar com corretor</a>
+      <button class="abrir-menu" id="abrirMenu" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu-mob" id="menuMob" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-mob-topo">
+    <button id="fecharMenu" aria-label="Fechar menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu mobile">
+    <a href="#vitrine" data-filtro-rapido="venda">Comprar</a>
+    <a href="#vitrine" data-filtro-rapido="aluguel">Alugar</a>
+    <a href="#vitrine">Imóveis</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="btn btn-escuro zap-link" data-msg-generica>Falar com corretor</a>
+</div>
+
+<main id="topo">
+
+  <!-- ====================== HERO ====================== -->
+  <section class="hero" style="padding-bottom:0">
+    <div class="container">
+      <div class="hero-palco">
+        <div id="heroArte"></div>
+        <div class="hero-veu"></div>
+        <div class="hero-conteudo">
+          <span class="rotulo">Imóveis em <span data-cidade></span></span>
+          <h1>Encontre o imóvel ideal para o seu <em>próximo capítulo</em>.</h1>
+          <p>Casas, apartamentos, terrenos e salas comerciais selecionados, com atendimento direto de quem conhece cada bairro da cidade.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- buscador -->
+    <div class="busca">
+      <!-- no celular os 6 campos ficam recolhidos atrás deste botão -->
+      <button class="busca-topo abrir-filtros" id="abrirFiltros" aria-expanded="false" aria-controls="formBusca">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+          Filtrar imóveis
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <form class="busca-grade" id="formBusca" role="search" aria-label="Buscar imóveis">
+        <div class="campo">
+          <label for="fFinalidade">Finalidade</label>
+          <select id="fFinalidade">
+            <option value="venda">Comprar</option>
+            <option value="aluguel">Alugar</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fTipo">Tipo</label>
+          <select id="fTipo">
+            <option value="">Todos os tipos</option>
+            <option value="apartamento">Apartamento</option>
+            <option value="casa">Casa</option>
+            <option value="terreno">Terreno</option>
+            <option value="comercial">Comercial</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fCidade">Cidade</label>
+          <select id="fCidade"></select>
+        </div>
+        <div class="campo">
+          <label for="fBairro">Bairro</label>
+          <select id="fBairro"></select>
+        </div>
+        <div class="campo">
+          <label for="fQuartos">Quartos</label>
+          <select id="fQuartos">
+            <option value="">Indiferente</option>
+            <option value="1">1 ou mais</option>
+            <option value="2">2 ou mais</option>
+            <option value="3">3 ou mais</option>
+            <option value="4">4 ou mais</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="fPreco">Faixa de preço</label>
+          <select id="fPreco"></select>
+        </div>
+        <button type="submit" class="btn btn-escuro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="17" height="17"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Buscar imóveis
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====================== VITRINE ====================== -->
+  <section id="vitrine">
+    <div class="container">
+      <div class="cab-secao">
+        <div class="cab-secao-txt">
+          <span class="rotulo">Vitrine</span>
+          <h2>Imóveis em destaque</h2>
+          <p class="lead" style="margin-top:12px">Todos os imóveis abaixo são fictícios e existem apenas para demonstrar o funcionamento do site.</p>
+        </div>
+      </div>
+
+      <div class="filtros-ativos" id="filtrosAtivos"></div>
+
+      <div class="barra-lista">
+        <p class="contagem"><span id="contagem">0</span> imóveis encontrados</p>
+        <div class="barra-lista-dir">
+          <button class="alternador" id="soFavoritos" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21.2l7.7-7.8 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+            Só favoritos
+          </button>
+          <label class="sr" for="ordenar">Ordenar imóveis</label>
+          <select class="ordenar" id="ordenar">
+            <option value="destaque">Ordenar: destaques</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="area">Maior área</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+
+  <!-- ====================== CATEGORIAS ====================== -->
+  <section class="compacta">
+    <div class="container">
+      <div class="cab-secao reveal">
+        <div class="cab-secao-txt">
+          <span class="rotulo">Categorias</span>
+          <h2>O que você está procurando</h2>
+        </div>
+      </div>
+      <div class="categorias" id="categorias"></div>
+    </div>
+  </section>
+
+  <!-- ====================== IMÓVEL EM DESTAQUE ====================== -->
+  <section class="compacta" id="secao-destaque" hidden>
+    <div class="container">
+      <div class="cab-secao reveal">
+        <div class="cab-secao-txt">
+          <span class="rotulo">Seleção da semana</span>
+          <h2>Imóvel em destaque</h2>
+        </div>
+      </div>
+      <div class="destaque reveal" id="destaque"></div>
+    </div>
+  </section>
+
+  <!-- ====================== REGIÕES ====================== -->
+  <section class="compacta">
+    <div class="container">
+      <div class="cab-secao reveal">
+        <div class="cab-secao-txt">
+          <span class="rotulo">Regiões</span>
+          <h2>Encontre imóveis por região</h2>
+        </div>
+      </div>
+      <div class="regioes" id="regioes"></div>
+    </div>
+  </section>
+
+  <!-- ====================== SOBRE ====================== -->
+  <section id="sobre">
+    <div class="container sobre-grade">
+      <div class="sobre-arte reveal">
+        <div id="sobreArte"></div>
+        <div class="sobre-selo">
+          <strong data-total-imoveis>0</strong>
+          <span>imóveis nesta demonstração</span>
+        </div>
+      </div>
+      <div class="sobre-texto">
+        <span class="rotulo">Sobre</span>
+        <h2 style="margin:12px 0 20px">Gente daqui ajudando gente daqui a morar melhor</h2>
+        <p class="lead">Este é o espaço onde a imobiliária conta a própria história: há quantos anos atua, quantas famílias já atendeu, quais regiões conhece melhor e o que faz o atendimento dela ser diferente.</p>
+        <p class="lead">Um texto curto e concreto funciona melhor do que promessas genéricas. Quem procura imóvel quer saber com quem está falando antes de mandar mensagem.</p>
+        <div class="sobre-nota">
+          Texto demonstrativo. Na versão final, entra a apresentação real da imobiliária, com o nome dos responsáveis e o registro no CRECI.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== POR QUE ESCOLHER ====================== -->
+  <section class="compacta">
+    <div class="container">
+      <div class="cab-secao reveal">
+        <div class="cab-secao-txt">
+          <span class="rotulo">Diferenciais</span>
+          <h2>Por que escolher a nossa equipe</h2>
+        </div>
+      </div>
+      <div class="motivos reveal">
+        <div class="motivo">
+          <div class="motivo-num">01</div>
+          <div>
+            <h3>Atendimento personalizado</h3>
+            <p>Você fala com uma pessoa, não com um formulário. O corretor acompanha desde a primeira visita até a entrega das chaves.</p>
+          </div>
+        </div>
+        <div class="motivo">
+          <div class="motivo-num">02</div>
+          <div>
+            <h3>Conhecimento da região</h3>
+            <p>Quem mora aqui sabe qual rua alaga, onde tem escola perto e qual bairro está valorizando. Esse tipo de informação não aparece em portal.</p>
+          </div>
+        </div>
+        <div class="motivo">
+          <div class="motivo-num">03</div>
+          <div>
+            <h3>Suporte durante a negociação</h3>
+            <p>Documentação, financiamento e vistoria têm etapa e prazo. A equipe conduz cada uma delas junto com você.</p>
+          </div>
+        </div>
+        <div class="motivo">
+          <div class="motivo-num">04</div>
+          <div>
+            <h3>Facilidade para encontrar seu imóvel</h3>
+            <p>Busca por finalidade, tipo, bairro e faixa de preço direto no site, com contato imediato pelo WhatsApp em cada imóvel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== PROPRIETÁRIOS ====================== -->
+  <section class="compacta">
+    <div class="container">
+      <div class="faixa reveal">
+        <div class="faixa-grade">
+          <div>
+            <span class="rotulo">Proprietários</span>
+            <h2 style="margin-top:12px">Quer anunciar seu imóvel?</h2>
+            <p>Avaliamos o imóvel, orientamos sobre a documentação e cuidamos da divulgação, das visitas e da negociação. Você acompanha cada etapa sem precisar parar a sua rotina.</p>
+          </div>
+          <div class="faixa-acoes">
+            <a class="btn btn-zap btn-bloco zap-link" data-msg="Olá! Tenho um imóvel e gostaria de anunciar com vocês.">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 5.6-14.7Zm-5.6 13.1a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.7.9.9-2.7-.2-.3a7.4 7.4 0 1 1 6.1 3.2Zm4.1-5.5c-.2-.1-1.3-.7-1.5-.8s-.4-.1-.5.1-.6.7-.7.9-.3.2-.5 0a6.1 6.1 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.2-.2 0-.4.1-.5l.3-.4.2-.4v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.9.9 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9 4.4 4.4 0 0 0 .9 2.3 10 10 0 0 0 3.9 3.4 4.5 4.5 0 0 0 2.7.6 2.3 2.3 0 0 0 1.5-1.1 1.8 1.8 0 0 0 .1-1c0-.2-.2-.2-.4-.3Z"/></svg>
+              Falar com um corretor
+            </a>
+            <a href="#contato" class="btn btn-linha-claro btn-bloco">Enviar pelo formulário</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== CONTATO ====================== -->
+  <section id="contato">
+    <div class="container">
+      <div class="cab-secao reveal">
+        <div class="cab-secao-txt">
+          <span class="rotulo">Contato</span>
+          <h2>Vamos conversar sobre o seu próximo imóvel</h2>
+        </div>
+      </div>
+
+      <div class="contato-grade">
+        <form class="form" id="formContato">
+          <div class="form-linha">
+            <div>
+              <label for="cNome">Seu nome</label>
+              <input id="cNome" name="nome" type="text" required autocomplete="name" placeholder="Como podemos te chamar">
+            </div>
+            <div>
+              <label for="cTel">Telefone</label>
+              <input id="cTel" name="telefone" type="tel" required autocomplete="tel" placeholder="(00) 00000-0000">
+            </div>
+          </div>
+          <div>
+            <label for="cInteresse">Tenho interesse em</label>
+            <select id="cInteresse" name="interesse">
+              <option>Comprar um imóvel</option>
+              <option>Alugar um imóvel</option>
+              <option>Anunciar meu imóvel</option>
+              <option>Outro assunto</option>
+            </select>
+          </div>
+          <div>
+            <label for="cMsg">Mensagem</label>
+            <textarea id="cMsg" name="mensagem" placeholder="Conte o que você procura: bairro, tipo de imóvel, número de quartos..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-escuro" style="justify-self:start">Enviar mensagem</button>
+          <p class="form-nota">Nesta demonstração o formulário abre o WhatsApp com a mensagem já preenchida. Na versão final ele pode enviar por e-mail ou cair direto no seu sistema.</p>
+        </form>
+
+        <div>
+          <div class="contato-lista">
+            <a class="contato-item zap-link" data-msg-generica>
+              <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 5.6-14.7Z"/></svg></span>
+              <span><strong>WhatsApp</strong><span data-tel-exibicao></span></span>
+            </a>
+            <a class="contato-item" data-tel-link>
+              <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+              <span><strong>Telefone</strong><span data-tel-fixo></span></span>
+            </a>
+            <a class="contato-item" data-email-link>
+              <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></span>
+              <span><strong>E-mail</strong><span data-email></span></span>
+            </a>
+            <div class="contato-item">
+              <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span><strong>Endereço</strong><span data-endereco-completo></span></span>
+            </div>
+            <div class="contato-item">
+              <span class="contato-icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+              <span><strong>Horário</strong><span data-horario></span></span>
+            </div>
+          </div>
+
+          <div class="mapa">
+            <div id="mapaArte"></div>
+            <div class="mapa-sobre">
+              <p>Espaço reservado para o mapa do Google incorporado.</p>
+              <a class="btn btn-linha" style="min-height:44px;padding:10px 18px;font-size:.82rem" id="btnComoChegar" target="_blank" rel="noopener">Como chegar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ====================== RODAPÉ ====================== -->
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <div class="logo">
+          <span class="logo-marca" data-sigla></span>
+          <span>
+            <span class="logo-nome" data-nome></span>
+            <span class="logo-creci" data-creci></span>
+          </span>
+        </div>
+        <p class="rodape-sobre">Site de demonstração criado para mostrar como uma imobiliária pode apresentar seus imóveis na internet.</p>
+        <div class="redes">
+          <a data-instagram target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a data-facebook target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.5l.5-3H13v-2a1 1 0 0 1 1-1Z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Imóveis</h4>
+        <ul>
+          <li><a href="#vitrine" data-filtro-rapido="venda">Comprar</a></li>
+          <li><a href="#vitrine" data-filtro-rapido="aluguel">Alugar</a></li>
+          <li><a href="#vitrine">Todos os imóveis</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#" id="linkPrivacidade">Política de privacidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a class="zap-link" data-msg-generica><span data-tel-exibicao></span></a></li>
+          <li><a data-email-link><span data-email></span></a></li>
+          <li><span data-endereco-completo></span></li>
+          <li><span data-horario></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rodape-fim">
+      <span>© <span id="ano"></span> <span data-nome></span> — <span data-creci></span></span>
+      <span>Demonstração sem vínculo com imóveis ou clientes reais.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ====================== DETALHE DO IMÓVEL ====================== -->
+<div class="detalhe" id="detalhe" role="dialog" aria-modal="true" aria-labelledby="detTitulo">
+  <div class="detalhe-barra">
+    <div class="container detalhe-barra-int">
+      <button class="voltar" id="fecharDetalhe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Voltar aos imóveis
+      </button>
+      <a class="btn btn-zap" id="zapDetalheTopo">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 5.6-14.7Zm-5.6 13.1a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.7.9.9-2.7-.2-.3a7.4 7.4 0 1 1 6.1 3.2Z"/></svg>
+        <span>Falar sobre este imóvel</span>
+      </a>
+    </div>
+  </div>
+  <div class="container" id="detalheCorpo"></div>
+</div>
+
+<a class="zap-flutua zap-link" id="zapFlutua" data-msg-generica>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 5.6-14.7Zm-5.6 13.1a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.7.9.9-2.7-.2-.3a7.4 7.4 0 1 1 6.1 3.2Zm4.1-5.5c-.2-.1-1.3-.7-1.5-.8s-.4-.1-.5.1-.6.7-.7.9-.3.2-.5 0a6.1 6.1 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.2-.2 0-.4.1-.5l.3-.4.2-.4v-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.4a.9.9 0 0 0-.6.3 2.5 2.5 0 0 0-.8 1.9 4.4 4.4 0 0 0 .9 2.3 10 10 0 0 0 3.9 3.4 4.5 4.5 0 0 0 2.7.6 2.3 2.3 0 0 0 1.5-1.1 1.8 1.8 0 0 0 .1-1c0-.2-.2-.2-.4-.3Z"/></svg>
+  Falar no WhatsApp
+</a>
+
+<script src="dados.js"></script>
+<script>
+/* ==========================================================================
+   APLICAÇÃO
+   Nada aqui precisa ser editado no uso normal — personalize em dados.js.
+   ========================================================================== */
+(function(){
+"use strict";
+
+/* ---------- utilidades ---------- */
+const $  = (s,e=document)=>e.querySelector(s);
+const $$ = (s,e=document)=>[...e.querySelectorAll(s)];
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+const moeda = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+
+const LABEL_TIPO = {apartamento:'Apartamento',casa:'Casa',terreno:'Terreno',comercial:'Comercial'};
+const LABEL_FIN  = {venda:'Venda',aluguel:'Aluguel'};
+
+/* ---------- gerador de ilustrações -----------------------------------------
+   Sem foto real disponível, cada imóvel recebe uma ilustração arquitetônica
+   própria: carrega instantâneo, não depende de rede e deixa evidente que a
+   foto real do cliente entra no lugar.
+--------------------------------------------------------------------------- */
+function semente(txt){
+  let h=2166136261;
+  for(let i=0;i<txt.length;i++){h^=txt.charCodeAt(i);h=Math.imul(h,16777619);}
+  return ()=>{h+=0x6d2b79f5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};
+}
+
+const PALETAS = [
+  {ceu:'#e7e0d3',longe:'#cdc2ad',perto:'#a89880',massa:'#4a4238',detalhe:'#a37e4c',luz:'#f5efe3'},
+  {ceu:'#dfe3e0',longe:'#bcc4bf',perto:'#94a099',massa:'#3d4642',detalhe:'#a37e4c',luz:'#f1f4f2'},
+  {ceu:'#eadfd6',longe:'#d3bfae',perto:'#b0947c',massa:'#4e4137',detalhe:'#9a7444',luz:'#f7efe6'},
+  {ceu:'#e2e2e6',longe:'#c3c3ca',perto:'#9b9ba6',massa:'#3f3f47',detalhe:'#a37e4c',luz:'#f2f2f5'},
+];
+
+function moldura(inner,p){
+  return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustração do imóvel">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${p.luz}"/><stop offset="1" stop-color="${p.ceu}"/>
+      </linearGradient>
+      <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3"/>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+      </filter>
+    </defs>
+    <rect width="800" height="600" fill="url(#g)"/>
+    ${inner}
+    <rect width="800" height="600" filter="url(#grao)" opacity=".55"/>
+  </svg>`;
+}
+
+function janelas(x,y,larg,alt,cols,linhas,cor,acende,r){
+  const gx=larg/cols, gy=alt/linhas, jw=gx*.56, jh=gy*.52, out=[];
+  for(let c=0;c<cols;c++) for(let l=0;l<linhas;l++){
+    const on = acende && r()>.68;
+    out.push(`<rect x="${(x+c*gx+(gx-jw)/2).toFixed(1)}" y="${(y+l*gy+(gy-jh)/2).toFixed(1)}" width="${jw.toFixed(1)}" height="${jh.toFixed(1)}" rx="1.5" fill="${on?cor.detalhe:cor.luz}" opacity="${on?.92:.72}"/>`);
+  }
+  return out.join('');
+}
+
+function cena(tipo,chave,variante){
+  const r = semente(chave+'|'+variante);
+  const p = PALETAS[Math.floor(r()*PALETAS.length)];
+  const horizonte = 430;
+  let c = '';
+
+  // sol/atmosfera
+  c += `<circle cx="${(120+r()*520).toFixed(0)}" cy="${(110+r()*70).toFixed(0)}" r="${(52+r()*30).toFixed(0)}" fill="${p.detalhe}" opacity=".16"/>`;
+
+  if(variante===2){ // interior
+    c += `<rect y="${horizonte-40}" width="800" height="${640-horizonte}" fill="${p.longe}"/>`;
+    c += `<rect x="70" y="90" width="300" height="300" rx="4" fill="${p.luz}" opacity=".9"/>`;
+    c += `<rect x="70" y="90" width="300" height="300" rx="4" fill="none" stroke="${p.massa}" stroke-width="7"/>`;
+    c += `<path d="M220 90v300M70 240h300" stroke="${p.massa}" stroke-width="5"/>`;
+    c += `<path d="M370 90 560 190v200H370z" fill="${p.detalhe}" opacity=".13"/>`;
+    // sofá
+    c += `<rect x="430" y="330" width="290" height="70" rx="12" fill="${p.massa}"/>`;
+    c += `<rect x="446" y="296" width="258" height="46" rx="10" fill="${p.perto}"/>`;
+    c += `<rect x="470" y="300" width="90" height="36" rx="7" fill="${p.luz}" opacity=".55"/>`;
+    c += `<rect x="580" y="300" width="90" height="36" rx="7" fill="${p.luz}" opacity=".35"/>`;
+    // mesa + vaso
+    c += `<rect x="150" y="420" width="200" height="12" rx="6" fill="${p.massa}"/>`;
+    c += `<rect x="168" y="432" width="10" height="60" fill="${p.massa}"/><rect x="322" y="432" width="10" height="60" fill="${p.massa}"/>`;
+    c += `<path d="M240 420c0-30 8-46 20-56 8 16 6 40-6 56z" fill="${p.detalhe}" opacity=".7"/>`;
+    c += `<rect x="236" y="398" width="34" height="24" rx="4" fill="${p.perto}"/>`;
+    c += `<rect y="490" width="800" height="110" fill="${p.perto}" opacity=".5"/>`;
+    return moldura(c,p);
+  }
+
+  if(variante===3){ // planta baixa
+    c += `<rect width="800" height="600" fill="${p.luz}"/>`;
+    const ox=110, oy=90, w=580, h=420;
+    c += `<rect x="${ox}" y="${oy}" width="${w}" height="${h}" fill="none" stroke="${p.massa}" stroke-width="9"/>`;
+    c += `<path d="M${ox+330} ${oy}v${h}M${ox} ${oy+240}h${330}M${ox+330} ${oy+170}h${250}" stroke="${p.massa}" stroke-width="6"/>`;
+    c += `<path d="M${ox+120} ${oy+240}h70M${ox+330} ${oy+300}v70" stroke="${p.luz}" stroke-width="9"/>`;
+    [[ox+40,oy+50],[ox+40,oy+290],[ox+380,oy+40],[ox+380,oy+220]].forEach(([x,y],i)=>{
+      c += `<rect x="${x}" y="${y}" width="${i%2?110:130}" height="${i%2?70:84}" rx="4" fill="${p.detalhe}" opacity=".14"/>`;
+    });
+    c += `<circle cx="${ox+w-60}" cy="${oy+h-58}" r="26" fill="none" stroke="${p.detalhe}" stroke-width="4"/>`;
+    c += `<path d="M${ox+w-60} ${oy+h-80}v44M${ox+w-82} ${oy+h-58}h44" stroke="${p.detalhe}" stroke-width="4"/>`;
+    return moldura(c,p);
+  }
+
+  // variante 0 e 1: exterior
+  c += `<rect y="${horizonte}" width="800" height="${600-horizonte}" fill="${p.perto}"/>`;
+  c += `<path d="M0 ${horizonte} 800 ${horizonte-14} 800 ${horizonte+8} 0 ${horizonte+8}z" fill="${p.longe}"/>`;
+
+  if(tipo==='apartamento'){
+    const alturas=[210,300,250], desl = variante===1?60:0;
+    let x=120-desl;
+    alturas.forEach((a,i)=>{
+      const larg = 150+ (i===1?40:0);
+      const y = horizonte-a;
+      c += `<rect x="${x}" y="${y}" width="${larg}" height="${a}" fill="${i===1?p.massa:p.longe}"/>`;
+      c += janelas(x+12,y+18,larg-24,a-40,i===1?4:3,Math.round(a/56),p,true,r);
+      c += `<rect x="${x}" y="${y}" width="${larg}" height="7" fill="${p.detalhe}" opacity=".8"/>`;
+      x += larg+22;
+    });
+    c += `<rect x="${120-desl}" y="${horizonte-26}" width="60" height="26" fill="${p.detalhe}" opacity=".9"/>`;
+  }
+
+  if(tipo==='casa'){
+    const bx = variante===1?300:210, bw=330, bh=180, by=horizonte-bh;
+    c += `<path d="M${bx-34} ${by} ${bx+bw/2} ${by-96} ${bx+bw+34} ${by}z" fill="${p.massa}"/>`;
+    c += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${p.longe}"/>`;
+    c += `<rect x="${bx+bw/2-32}" y="${by+bh-88}" width="64" height="88" rx="3" fill="${p.massa}"/>`;
+    c += `<circle cx="${bx+bw/2+18}" cy="${by+bh-44}" r="4" fill="${p.detalhe}"/>`;
+    c += janelas(bx+24,by+28,110,66,2,1,p,true,r);
+    c += janelas(bx+bw-134,by+28,110,66,2,1,p,true,r);
+    c += `<rect x="${bx}" y="${by+bh-6}" width="${bw}" height="6" fill="${p.detalhe}" opacity=".7"/>`;
+    // árvore
+    const tx = variante===1?170:600;
+    c += `<rect x="${tx}" y="${horizonte-70}" width="12" height="70" fill="${p.massa}"/>`;
+    c += `<circle cx="${tx+6}" cy="${horizonte-96}" r="46" fill="${p.massa}" opacity=".82"/>`;
+    c += `<circle cx="${tx-24}" cy="${horizonte-74}" r="30" fill="${p.massa}" opacity=".62"/>`;
+  }
+
+  if(tipo==='terreno'){
+    c += `<path d="M90 ${horizonte+10} 710 ${horizonte-6} 760 560 40 560z" fill="${p.longe}" opacity=".85"/>`;
+    c += `<path d="M90 ${horizonte+10} 710 ${horizonte-6} 760 560 40 560z" fill="none" stroke="${p.detalhe}" stroke-width="4" stroke-dasharray="16 12"/>`;
+    for(let i=0;i<7;i++){
+      const px = 110+i*100, py = horizonte+6+i*3;
+      c += `<rect x="${px}" y="${py-46}" width="7" height="46" fill="${p.massa}" opacity=".7"/>`;
+    }
+    c += `<rect x="330" y="${horizonte-120}" width="150" height="86" fill="none" stroke="${p.massa}" stroke-width="4" stroke-dasharray="9 7" opacity=".55"/>`;
+    c += `<path d="M330 ${horizonte-120} 405 ${horizonte-156} 480 ${horizonte-120}" fill="none" stroke="${p.massa}" stroke-width="4" stroke-dasharray="9 7" opacity=".55"/>`;
+  }
+
+  if(tipo==='comercial'){
+    const bx= variante===1?260:190, bw=400, bh=250, by=horizonte-bh;
+    c += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="${p.massa}"/>`;
+    c += `<rect x="${bx+18}" y="${by+18}" width="${bw-36}" height="120" fill="${p.luz}" opacity=".55"/>`;
+    c += `<path d="M${bx+18} ${by+18}h${bw-36}v120h-${bw-36}z" fill="none" stroke="${p.longe}" stroke-width="4"/>`;
+    c += `<path d="M${bx+bw/3} ${by+18}v120M${bx+2*bw/3} ${by+18}v120" stroke="${p.longe}" stroke-width="4"/>`;
+    // toldo
+    c += `<path d="M${bx} ${by+150} ${bx+bw} ${by+150} ${bx+bw-26} ${by+192} ${bx+26} ${by+192}z" fill="${p.detalhe}" opacity=".9"/>`;
+    c += `<rect x="${bx+bw/2-46}" y="${by+192}" width="92" height="58" fill="${p.luz}" opacity=".7"/>`;
+    c += `<rect x="${bx+30}" y="${by+204}" width="80" height="46" fill="${p.longe}" opacity=".5"/>`;
+    c += `<rect x="${bx+bw-110}" y="${by+204}" width="80" height="46" fill="${p.longe}" opacity=".5"/>`;
+  }
+
+  return moldura(c,p);
+}
+
+function cenaRegiao(nome){
+  const r = semente('reg-'+nome);
+  const p = PALETAS[Math.floor(r()*PALETAS.length)];
+  let c = `<rect y="380" width="800" height="220" fill="${p.perto}"/>`;
+  let x = 40;
+  while(x < 780){
+    const w = 60+r()*70, h = 90+r()*220, y = 400-h;
+    c += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${r()>.5?p.massa:p.longe}"/>`;
+    c += janelas(x+8,y+14,w-16,h-30,2,Math.max(2,Math.round(h/70)),p,true,r);
+    x += w+14;
+  }
+  return moldura(c,p);
+}
+
+/* ---------- estado ---------- */
+const FAV_CHAVE = 'imob_favoritos_demo';
+let favoritos = [];
+try{ favoritos = JSON.parse(localStorage.getItem(FAV_CHAVE)) || []; }catch(e){ favoritos = []; }
+
+let filtros = {finalidade:'',tipo:'',cidade:'',bairro:'',quartos:'',preco:'',soFav:false,ordem:'destaque'};
+
+/* ---------- faixas de preço ---------- */
+const FAIXAS = {
+  venda:[
+    {v:'0-250000',    r:'Até R$ 250 mil'},
+    {v:'250000-500000',r:'R$ 250 mil a R$ 500 mil'},
+    {v:'500000-800000',r:'R$ 500 mil a R$ 800 mil'},
+    {v:'800000-99999999',r:'Acima de R$ 800 mil'},
+  ],
+  aluguel:[
+    {v:'0-1500',   r:'Até R$ 1.500'},
+    {v:'1500-2500',r:'R$ 1.500 a R$ 2.500'},
+    {v:'2500-4000',r:'R$ 2.500 a R$ 4.000'},
+    {v:'4000-999999',r:'Acima de R$ 4.000'},
+  ],
+};
+
+/* ---------- WhatsApp ---------- */
+const MSG_PADRAO = 'Olá! Vi o site de vocês e gostaria de mais informações sobre os imóveis.';
+const zapUrl = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const msgImovel = cod => `Olá! Vi o imóvel ${cod} no site e gostaria de mais informações.`;
+
+/* ---------- preencher dados da empresa ---------- */
+function aplicarConfig(){
+  const r = document.documentElement.style;
+  r.setProperty('--tinta',CONFIG.cores.tinta);
+  r.setProperty('--creme',CONFIG.cores.creme);
+  r.setProperty('--latao',CONFIG.cores.latao);
+
+  $$('[data-nome]').forEach(e=>e.textContent = CONFIG.nome);
+  $$('[data-sigla]').forEach(e=>e.textContent = CONFIG.sigla);
+  $$('[data-creci]').forEach(e=>e.textContent = CONFIG.creci);
+  $$('[data-cidade]').forEach(e=>e.textContent = `${CONFIG.cidade} - ${CONFIG.uf}`);
+  $$('[data-tel-exibicao]').forEach(e=>e.textContent = CONFIG.telefoneExibicao);
+  $$('[data-tel-fixo]').forEach(e=>e.textContent = CONFIG.telefoneExibicao);
+  $$('[data-email]').forEach(e=>e.textContent = CONFIG.email);
+  $$('[data-endereco-completo]').forEach(e=>e.textContent = `${CONFIG.endereco}, ${CONFIG.cidade} - ${CONFIG.uf}`);
+  $$('[data-horario]').forEach(e=>e.textContent = CONFIG.horario);
+  $$('[data-tel-link]').forEach(e=>e.href = `tel:${CONFIG.telefoneLink}`);
+  $$('[data-email-link]').forEach(e=>e.href = `mailto:${CONFIG.email}`);
+  $$('[data-instagram]').forEach(e=>e.href = CONFIG.instagram);
+  $$('[data-facebook]').forEach(e=>e.href = CONFIG.facebook);
+  $$('[data-total-imoveis]').forEach(e=>e.textContent = IMOVEIS.length);
+  $('#ano').textContent = new Date().getFullYear();
+
+  $$('.zap-link').forEach(a=>{
+    const m = a.dataset.msg || MSG_PADRAO;
+    a.href = zapUrl(m);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  $('#btnComoChegar').href =
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONFIG.endereco}, ${CONFIG.cidade} - ${CONFIG.uf}`)}`;
+
+  // SEO dinâmico
+  const local = `${CONFIG.cidade} - ${CONFIG.uf}`;
+  document.title = `Imóveis à venda e para alugar em ${CONFIG.cidade} | ${CONFIG.nome}`;
+  const setMeta=(sel,val)=>{const el=$(sel); if(el) el.setAttribute('content',val);};
+  setMeta('meta[name="description"]',`Casas, apartamentos, terrenos e salas comerciais à venda e para alugar em ${local}. Atendimento direto pelo WhatsApp com corretor credenciado (${CONFIG.creci}).`);
+  setMeta('meta[property="og:title"]',`Imóveis à venda e para alugar em ${CONFIG.cidade}`);
+  setMeta('meta[property="og:site_name"]',CONFIG.nome);
+  document.documentElement.lang='pt-BR';
+
+  // dados estruturados da empresa (só a organização; anúncios ficam de fora
+  // de propósito enquanto os imóveis forem fictícios)
+  const ld = {
+    "@context":"https://schema.org",
+    "@type":"RealEstateAgent",
+    "name":CONFIG.nome,
+    "telephone":CONFIG.telefoneExibicao,
+    "email":CONFIG.email,
+    "areaServed":local,
+    "address":{"@type":"PostalAddress","streetAddress":CONFIG.endereco,"addressLocality":CONFIG.cidade,"addressRegion":CONFIG.uf,"addressCountry":"BR"},
+    "openingHours":"Mo-Fr 08:00-18:00, Sa 08:00-12:00"
+  };
+  const s=document.createElement('script');
+  s.type='application/ld+json'; s.textContent=JSON.stringify(ld);
+  document.head.appendChild(s);
+}
+
+/* ---------- montar selects a partir dos imóveis ---------- */
+function montarSelects(){
+  const cidades = [...new Set(IMOVEIS.map(i=>i.cidade || CONFIG.cidade))];
+  $('#fCidade').innerHTML = `<option value="">Todas as cidades</option>` +
+    cidades.map(c=>`<option value="${c}">${c}</option>`).join('');
+  atualizarBairros();
+  atualizarFaixas();
+}
+
+function atualizarBairros(){
+  const cid = $('#fCidade').value;
+  const bairros = [...new Set(
+    IMOVEIS.filter(i=>!cid || (i.cidade||CONFIG.cidade)===cid).map(i=>i.bairro)
+  )].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const atual = $('#fBairro').value;
+  $('#fBairro').innerHTML = `<option value="">Todos os bairros</option>` +
+    bairros.map(b=>`<option value="${b}">${b}</option>`).join('');
+  if(bairros.includes(atual)) $('#fBairro').value = atual;
+}
+
+function atualizarFaixas(){
+  const fin = $('#fFinalidade').value || 'venda';
+  $('#fPreco').innerHTML = `<option value="">Qualquer valor</option>` +
+    FAIXAS[fin].map(f=>`<option value="${f.v}">${f.r}</option>`).join('');
+}
+
+/* ---------- filtrar e ordenar ---------- */
+function filtrar(){
+  let lista = IMOVEIS.filter(im=>{
+    const cid = im.cidade || CONFIG.cidade;
+    if(filtros.finalidade && im.finalidade !== filtros.finalidade) return false;
+    if(filtros.tipo && im.tipo !== filtros.tipo) return false;
+    if(filtros.cidade && cid !== filtros.cidade) return false;
+    if(filtros.bairro && im.bairro !== filtros.bairro) return false;
+    if(filtros.quartos && (im.quartos || 0) < Number(filtros.quartos)) return false;
+    if(filtros.preco){
+      const [min,max] = filtros.preco.split('-').map(Number);
+      if(im.preco < min || im.preco > max) return false;
+    }
+    if(filtros.soFav && !favoritos.includes(im.codigo)) return false;
+    return true;
+  });
+
+  const ord = filtros.ordem;
+  lista.sort((a,b)=>{
+    if(ord==='menor') return a.preco-b.preco;
+    if(ord==='maior') return b.preco-a.preco;
+    if(ord==='area')  return b.area-a.area;
+    return (b.destaque?1:0)-(a.destaque?1:0);
+  });
+  return lista;
+}
+
+/* ---------- cards ---------- */
+function specIcone(nome){
+  const icones = {
+    quarto:'<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 18v2M21 18v2M7 10V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/>',
+    banho:'<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3ZM7 12V5a2 2 0 0 1 4 0"/>',
+    vaga:'<path d="M5 17h14M6.5 17v2M17.5 17v2M4 13l1.6-4.8A2 2 0 0 1 7.5 7h9a2 2 0 0 1 1.9 1.2L20 13v4H4v-4Z"/>',
+    area:'<path d="M4 4h16v16H4zM9 4v16M4 9h16"/>',
+  };
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icones[nome]}</svg>`;
+}
+
+function cardHTML(im,i){
+  const fav = favoritos.includes(im.codigo);
+  const specs = [];
+  if(im.quartos)   specs.push(`<span class="spec">${specIcone('quarto')}<span class="num">${im.quartos}</span> ${im.quartos>1?'quartos':'quarto'}</span>`);
+  if(im.banheiros) specs.push(`<span class="spec">${specIcone('banho')}<span class="num">${im.banheiros}</span> ${im.banheiros>1?'banheiros':'banheiro'}</span>`);
+  if(im.vagas)     specs.push(`<span class="spec">${specIcone('vaga')}<span class="num">${im.vagas}</span> ${im.vagas>1?'vagas':'vaga'}</span>`);
+  specs.push(`<span class="spec">${specIcone('area')}<span class="num">${im.area}</span> m²</span>`);
+
+  return `<article class="card" style="animation-delay:${Math.min(i*45,360)}ms">
+    <div class="card-foto">
+      ${cena(im.cena,im.codigo,0)}
+      <div class="card-selos">
+        <span class="selo ${im.finalidade==='venda'?'selo-venda':''}">${LABEL_FIN[im.finalidade]}</span>
+        ${im.destaque?'<span class="selo selo-destaque">Destaque</span>':''}
+      </div>
+      <button class="btn-coracao" data-fav="${im.codigo}" aria-pressed="${fav}" aria-label="${fav?'Remover dos favoritos':'Salvar nos favoritos'}">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21.2l7.7-7.8 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      </button>
+    </div>
+    <div class="card-corpo">
+      <div class="card-topo">
+        <span class="card-preco num">${moeda(im.preco)}${im.finalidade==='aluguel'?'<small>/mês</small>':''}</span>
+        <span class="card-cod">${im.codigo}</span>
+      </div>
+      <h3>${im.titulo}</h3>
+      <p class="card-local">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        ${im.bairro}, ${im.cidade || CONFIG.cidade}
+      </p>
+      <div class="card-specs">${specs.join('')}</div>
+      <a class="btn btn-linha card-acao" href="#imovel/${im.codigo}">Ver imóvel</a>
+    </div>
+  </article>`;
+}
+
+function renderGrade(){
+  const lista = filtrar();
+  const g = $('#grade');
+  $('#contagem').textContent = lista.length;
+
+  if(!lista.length){
+    g.innerHTML = `<div class="vazio">
+      <h3>Nenhum imóvel encontrado com esses filtros</h3>
+      <p>Tente ampliar a faixa de preço ou remover o filtro de bairro.</p>
+      <button class="btn btn-linha" id="limparVazio">Limpar filtros</button>
+    </div>`;
+    $('#limparVazio').addEventListener('click',limparFiltros);
+  }else{
+    g.innerHTML = lista.map(cardHTML).join('');
+  }
+  renderChips();
+  atualizarContadorFav();
+}
+
+/* ---------- chips de filtro ---------- */
+function renderChips(){
+  const c = $('#filtrosAtivos');
+  const itens = [];
+  if(filtros.finalidade) itens.push(['finalidade', filtros.finalidade==='venda'?'Comprar':'Alugar']);
+  if(filtros.tipo)   itens.push(['tipo', LABEL_TIPO[filtros.tipo]]);
+  if(filtros.cidade) itens.push(['cidade', filtros.cidade]);
+  if(filtros.bairro) itens.push(['bairro', filtros.bairro]);
+  if(filtros.quartos) itens.push(['quartos', `${filtros.quartos}+ quartos`]);
+  if(filtros.preco){
+    const fin = filtros.finalidade || 'venda';
+    const f = FAIXAS[fin].find(x=>x.v===filtros.preco);
+    if(f) itens.push(['preco', f.r]);
+  }
+  if(filtros.soFav) itens.push(['soFav','Só favoritos']);
+
+  if(!itens.length){ c.innerHTML=''; return; }
+  c.innerHTML = itens.map(([k,r])=>
+    `<span class="chip">${r}<button data-remove="${k}" aria-label="Remover filtro ${r}">×</button></span>`
+  ).join('') + `<button class="limpar" id="limparTudo">Limpar tudo</button>`;
+}
+
+function limparFiltros(){
+  filtros = {finalidade:'',tipo:'',cidade:'',bairro:'',quartos:'',preco:'',soFav:false,ordem:filtros.ordem};
+  $('#formBusca').reset();
+  $('#fFinalidade').value='venda';
+  atualizarFaixas(); atualizarBairros();
+  $('#soFavoritos').setAttribute('aria-pressed','false');
+  $('#btnFavoritos').setAttribute('aria-pressed','false');
+  renderGrade();
+}
+
+/* ---------- favoritos ---------- */
+function alternarFav(cod){
+  const i = favoritos.indexOf(cod);
+  if(i>-1) favoritos.splice(i,1); else favoritos.push(cod);
+  try{ localStorage.setItem(FAV_CHAVE,JSON.stringify(favoritos)); }catch(e){}
+  atualizarContadorFav();
+}
+function atualizarContadorFav(){
+  const n = favoritos.length;
+  const el = $('#favContador');
+  el.textContent = n;
+  el.classList.toggle('ativo',n>0);
+  $$('[data-fav]').forEach(b=>{
+    const on = favoritos.includes(b.dataset.fav);
+    b.setAttribute('aria-pressed',on);
+    b.setAttribute('aria-label',on?'Remover dos favoritos':'Salvar nos favoritos');
+  });
+}
+
+/* ---------- categorias por tipo ------------------------------------------
+   A contagem sai dos imóveis cadastrados: nada é fixado na mão.
+-------------------------------------------------------------------------- */
+const ICONES_TIPO = {
+  apartamento:'<path d="M4 21V6a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v15M15 11h4a1 1 0 0 1 1 1v9M3 21h18M8 9h3M8 13h3M8 17h3"/>',
+  casa:'<path d="M3 11 12 4l9 7M5 10v11h14V10M10 21v-6h4v6"/>',
+  terreno:'<path d="M3 18h18M5 18V9l7-4 7 4v9M9 18v-4h6v4"/><path d="M3 21h18" opacity=".5"/>',
+  comercial:'<path d="M4 21V8h16v13M3 8l1.6-4h14.8L21 8M4 21h16M9 21v-6h6v6M8 12h8"/>',
+};
+
+function renderCategorias(){
+  const conta = {};
+  IMOVEIS.forEach(i => { conta[i.tipo] = (conta[i.tipo]||0)+1; });
+  $('#categorias').innerHTML = Object.entries(LABEL_TIPO)
+    .filter(([k]) => conta[k])
+    .map(([k,rotulo]) => `
+      <button class="categoria reveal" data-categoria="${k}">
+        <span class="categoria-icone">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES_TIPO[k]}</svg>
+        </span>
+        <span>
+          <strong>${rotulo}</strong>
+          <span>${conta[k]} ${conta[k]>1?'imóveis':'imóvel'}</span>
+        </span>
+      </button>`).join('');
+}
+
+/* ---------- imóvel em destaque ------------------------------------------
+   Escolhe o imóvel de venda mais caro marcado como destaque. Se nenhum
+   estiver marcado, a seção inteira some em vez de exibir um bloco vazio.
+-------------------------------------------------------------------------- */
+function renderDestaque(){
+  const candidatos = IMOVEIS.filter(i => i.destaque);
+  if(!candidatos.length){ $('#secao-destaque').hidden = true; return; }
+  const im = candidatos.reduce((a,b)=> b.preco > a.preco ? b : a);
+  $('#secao-destaque').hidden = false;
+
+  const specs = [];
+  if(im.quartos)   specs.push(`<span class="spec">${specIcone('quarto')}<span class="num">${im.quartos}</span> ${im.quartos>1?'quartos':'quarto'}</span>`);
+  if(im.suites)    specs.push(`<span class="spec">${specIcone('banho')}<span class="num">${im.suites}</span> ${im.suites>1?'suítes':'suíte'}</span>`);
+  if(im.vagas)     specs.push(`<span class="spec">${specIcone('vaga')}<span class="num">${im.vagas}</span> ${im.vagas>1?'vagas':'vaga'}</span>`);
+  specs.push(`<span class="spec">${specIcone('area')}<span class="num">${im.area}</span> m²</span>`);
+
+  $('#destaque').innerHTML = `
+    <div class="destaque-foto">
+      ${cena(im.cena,im.codigo,1)}
+      <div class="card-selos">
+        <span class="selo ${im.finalidade==='venda'?'selo-venda':''}">${LABEL_FIN[im.finalidade]}</span>
+        <span class="selo selo-destaque">Destaque</span>
+      </div>
+    </div>
+    <div class="destaque-corpo">
+      <span class="card-cod">${im.codigo} · ${LABEL_TIPO[im.tipo]}</span>
+      <h3>${im.titulo}</h3>
+      <p class="card-local">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        ${im.bairro}, ${im.cidade || CONFIG.cidade}
+      </p>
+      <span class="destaque-preco num">${moeda(im.preco)}${im.finalidade==='aluguel'?'<small>/mês</small>':''}</span>
+      <div class="card-specs">${specs.join('')}</div>
+      <div class="destaque-acoes">
+        <a class="btn btn-escuro" href="#imovel/${im.codigo}">Ver imóvel</a>
+        <a class="btn btn-linha" target="_blank" rel="noopener" href="${zapUrl(msgImovel(im.codigo))}">Falar sobre ele</a>
+      </div>
+    </div>`;
+}
+
+/* ---------- contador animado ---------------------------------------------
+   Só anima números REAIS derivados do catálogo. Nenhuma estatística
+   inventada de vendas, clientes ou anos de mercado.
+-------------------------------------------------------------------------- */
+function animarContador(el,alvo){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent = alvo; return; }
+  const dur = 900, inicio = performance.now();
+  const passo = agora => {
+    const p = Math.min((agora-inicio)/dur,1);
+    el.textContent = Math.round(alvo * (1-Math.pow(1-p,3)));
+    if(p<1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
+function ligarContadores(){
+  const alvos = $$('[data-total-imoveis]');
+  if(!alvos.length || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(!en.isIntersecting) return;
+      animarContador(en.target, Number(en.target.dataset.valor || en.target.textContent));
+      obs.unobserve(en.target);
+    });
+  },{threshold:.5});
+  alvos.forEach(e=>{ e.dataset.valor = e.textContent; e.classList.add('contador'); obs.observe(e); });
+}
+
+/* ---------- parallax discreto do hero ------------------------------------ */
+function ligarParallax(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const arte = $('#heroArte'), palco = $('.hero-palco');
+  if(!arte || !palco) return;
+  const atualizar = ()=>{
+    const r = palco.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > innerHeight) return;   // fora da tela: não calcula
+    // deslocamento suave, no máximo ~30px: dá profundidade sem enjoar
+    arte.style.transform = `translate3d(0, ${(-r.top * .06).toFixed(1)}px, 0)`;
+  };
+
+  // limitador por tempo em vez de requestAnimationFrame: mantém ~60fps sem
+  // depender de rAF, que não dispara em aba oculta e deixaria a arte travada
+  // fora de posição.
+  let ultimo = 0;
+  addEventListener('scroll',()=>{
+    const agora = Date.now();
+    if(agora - ultimo < 16) return;
+    ultimo = agora;
+    atualizar();
+  },{passive:true});
+
+  addEventListener('resize',atualizar,{passive:true});
+  atualizar();
+}
+
+/* ---------- reveal ao entrar no viewport --------------------------------- */
+function ligarReveal(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!('IntersectionObserver' in window)) return;
+  const alvos = $$('.reveal').filter(e => e.getBoundingClientRect().top > innerHeight * .9);
+  if(!alvos.length) return;
+  alvos.forEach(e=>e.classList.add('anima'));
+  const obs = new IntersectionObserver(es=>{
+    es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visivel'); obs.unobserve(en.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -40px'});
+  alvos.forEach(e=>obs.observe(e));
+  // rede de segurança: se o observer não disparar, o conteúdo aparece assim mesmo
+  setTimeout(()=>alvos.forEach(e=>e.classList.add('visivel')),3000);
+}
+
+/* ---------- regiões ---------- */
+function renderRegioes(){
+  const conta = {};
+  IMOVEIS.forEach(i=>{ conta[i.bairro] = (conta[i.bairro]||0)+1; });
+  const ordenados = Object.entries(conta).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  $('#regioes').innerHTML = ordenados.map(([b,n])=>
+    `<a class="regiao" href="#vitrine" data-regiao="${b}">
+      ${cenaRegiao(b)}
+      <span class="regiao-txt">
+        <strong>${b}</strong>
+        <span>${n} ${n>1?'imóveis':'imóvel'}</span>
+      </span>
+    </a>`
+  ).join('');
+}
+
+/* ---------- detalhe ---------- */
+function abrirDetalhe(cod){
+  const im = IMOVEIS.find(i=>i.codigo===cod);
+  if(!im){ fecharDetalhe(); return; }
+
+  const cid = im.cidade || CONFIG.cidade;
+  const galeria = [0,1,2,3];
+  const ficha = [
+    im.quartos   ? [im.quartos,'Quartos'] : null,
+    im.suites    ? [im.suites,'Suítes'] : null,
+    im.banheiros ? [im.banheiros,'Banheiros'] : null,
+    im.vagas     ? [im.vagas,'Vagas'] : null,
+    [im.area+' m²','Área'],
+  ].filter(Boolean);
+
+  $('#detalheCorpo').innerHTML = `
+    <div class="galeria">
+      <div class="galeria-principal" id="galPrincipal">
+        ${cena(im.cena,im.codigo,0)}
+        <span class="galeria-nota">Ilustração demonstrativa — aqui entram as fotos reais do imóvel</span>
+        <span class="galeria-dica">Arraste para ver mais</span>
+      </div>
+      <div class="galeria-miniaturas" role="tablist" aria-label="Imagens do imóvel">
+        ${galeria.slice(1).map((v,idx)=>
+          `<button class="mini" data-var="${v}" role="tab" aria-current="false" aria-label="Ver imagem ${idx+2}">${cena(im.cena,im.codigo,v)}</button>`
+        ).join('')}
+      </div>
+    </div>
+
+    <div class="detalhe-grade">
+      <div>
+        <div class="detalhe-cab">
+          <span class="rotulo">${LABEL_FIN[im.finalidade]} · ${LABEL_TIPO[im.tipo]}</span>
+          <h1 id="detTitulo">${im.titulo}</h1>
+          <p class="detalhe-end">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            ${im.ruaAproximada} (aproximado) — ${im.bairro}, ${cid}
+          </p>
+        </div>
+
+        <div class="ficha">
+          ${ficha.map(([v,r])=>`<div class="ficha-item"><strong class="num">${v}</strong><span>${r}</span></div>`).join('')}
+        </div>
+
+        <div class="bloco">
+          <h2>Sobre o imóvel</h2>
+          <p>${im.descricao}</p>
+        </div>
+
+        <div class="bloco">
+          <h2>Comodidades</h2>
+          <div class="comodidades">
+            ${im.comodidades.map(c=>`<span class="comodidade">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m20 6-11 11-5-5"/></svg>${c}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h2>Localização</h2>
+          <div class="mapa">
+            ${cenaRegiao(im.bairro)}
+            <div class="mapa-sobre">
+              <p>Localização aproximada — o mapa exato entra na versão final.</p>
+              <a class="btn btn-linha" style="min-height:44px;padding:10px 18px;font-size:.82rem" target="_blank" rel="noopener"
+                 href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(im.bairro+', '+cid)}">Ver no mapa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="painel">
+        <span class="rotulo">${im.finalidade==='venda'?'Valor de venda':'Aluguel mensal'}</span>
+        <div class="painel-preco num" style="margin-top:8px">${moeda(im.preco)}${im.finalidade==='aluguel'?'<small>/mês</small>':''}</div>
+        <div class="painel-custos">
+          ${im.condominio?`<div><span>Condomínio</span><span class="num">${moeda(im.condominio)}</span></div>`:''}
+          ${im.iptu?`<div><span>IPTU (ano)</span><span class="num">${moeda(im.iptu)}</span></div>`:''}
+          <div><span>Área privativa</span><span class="num">${im.area} m²</span></div>
+        </div>
+        <div class="painel-acoes">
+          <a class="btn btn-zap btn-bloco" target="_blank" rel="noopener" href="${zapUrl(msgImovel(im.codigo))}">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.6 6.3A8.9 8.9 0 0 0 12 4a8.9 8.9 0 0 0-7.7 13.4L3 21l3.7-1.2A8.9 8.9 0 0 0 12 21a8.9 8.9 0 0 0 5.6-14.7Z"/></svg>
+            Tenho interesse
+          </a>
+          <a class="btn btn-linha btn-bloco" href="tel:${CONFIG.telefoneLink}">Ligar para o corretor</a>
+          <button class="btn btn-linha btn-bloco" data-fav="${im.codigo}" aria-pressed="${favoritos.includes(im.codigo)}">
+            ${favoritos.includes(im.codigo)?'Salvo nos favoritos':'Salvar nos favoritos'}
+          </button>
+        </div>
+        <p class="painel-cod">Código ${im.codigo}</p>
+      </aside>
+    </div>`;
+
+  // galeria: miniaturas, arraste no celular e setas do teclado
+  const principal = $('#galPrincipal');
+  let atual = 0;
+
+  const mostrar = idx => {
+    atual = (idx + galeria.length) % galeria.length;
+    principal.querySelector('svg').outerHTML = cena(im.cena,im.codigo,galeria[atual]);
+    $$('.mini').forEach(x=>x.setAttribute('aria-current', String(Number(x.dataset.var) === galeria[atual])));
+  };
+
+  $$('.mini',$('#detalheCorpo')).forEach(b=>{
+    b.addEventListener('click',()=>mostrar(galeria.indexOf(Number(b.dataset.var))));
+  });
+
+  // arraste horizontal (touch-friendly, como pede a experiência mobile)
+  let x0 = null, y0 = null;
+  principal.addEventListener('touchstart',e=>{ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; },{passive:true});
+  principal.addEventListener('touchend',e=>{
+    if(x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    const dy = e.changedTouches[0].clientY - y0;
+    // só troca se o gesto for claramente horizontal, para não roubar a rolagem
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = y0 = null;
+  },{passive:true});
+
+  principal.setAttribute('tabindex','0');
+  principal.setAttribute('role','group');
+  principal.setAttribute('aria-label','Imagens do imóvel. Use as setas para navegar.');
+  principal.addEventListener('keydown',e=>{
+    if(e.key === 'ArrowRight'){ e.preventDefault(); mostrar(atual+1); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); mostrar(atual-1); }
+  });
+
+  // whatsapp do topo e do botão flutuante passam a citar o imóvel
+  $('#zapDetalheTopo').href = zapUrl(msgImovel(im.codigo));
+  $('#zapDetalheTopo').target='_blank'; $('#zapDetalheTopo').rel='noopener';
+  $('#zapFlutua').href = zapUrl(msgImovel(im.codigo));
+
+  const d = $('#detalhe');
+  d.classList.add('aberto');
+  document.body.style.overflow='hidden';
+  d.scrollTop = 0;
+  $('#fecharDetalhe').focus();
+}
+
+function fecharDetalhe(){
+  $('#detalhe').classList.remove('aberto');
+  document.body.style.overflow='';
+  $('#zapFlutua').href = zapUrl(MSG_PADRAO);
+}
+
+function rotear(){
+  const h = location.hash;
+  if(h.startsWith('#imovel/')) abrirDetalhe(decodeURIComponent(h.slice(8)));
+  else fecharDetalhe();
+}
+
+/* ---------- eventos ---------- */
+function ligarEventos(){
+  // cabeçalho sólido
+  const cab = $('#cabecalho');
+  const onScroll = ()=>cab.classList.toggle('solido',window.scrollY>40);
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // menu mobile
+  const menu = $('#menuMob');
+  const abrir = $('#abrirMenu');
+  abrir.addEventListener('click',()=>{
+    menu.classList.add('aberto'); abrir.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden'; $('#fecharMenu').focus();
+  });
+  const fecharMenu = ()=>{
+    menu.classList.remove('aberto'); abrir.setAttribute('aria-expanded','false');
+    document.body.style.overflow=''; abrir.focus();
+  };
+  $('#fecharMenu').addEventListener('click',fecharMenu);
+  $$('#menuMob a').forEach(a=>a.addEventListener('click',()=>{
+    menu.classList.remove('aberto'); abrir.setAttribute('aria-expanded','false'); document.body.style.overflow='';
+  }));
+
+  // filtros recolhidos no celular
+  const btnFiltros = $('#abrirFiltros');
+  btnFiltros.addEventListener('click',()=>{
+    const aberto = btnFiltros.getAttribute('aria-expanded') === 'true';
+    btnFiltros.setAttribute('aria-expanded', String(!aberto));
+    $('#formBusca').classList.toggle('aberto', !aberto);
+  });
+
+  // busca
+  $('#fFinalidade').addEventListener('change',atualizarFaixas);
+  $('#fCidade').addEventListener('change',atualizarBairros);
+  $('#formBusca').addEventListener('submit',e=>{
+    e.preventDefault();
+    filtros.finalidade = $('#fFinalidade').value;
+    filtros.tipo   = $('#fTipo').value;
+    filtros.cidade = $('#fCidade').value;
+    filtros.bairro = $('#fBairro').value;
+    filtros.quartos= $('#fQuartos').value;
+    filtros.preco  = $('#fPreco').value;
+    renderGrade();
+    $('#vitrine').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  // ordenação
+  $('#ordenar').addEventListener('change',e=>{ filtros.ordem = e.target.value; renderGrade(); });
+
+  // só favoritos (dois pontos de acesso)
+  const alternarSoFav = ()=>{
+    filtros.soFav = !filtros.soFav;
+    $('#soFavoritos').setAttribute('aria-pressed',filtros.soFav);
+    $('#btnFavoritos').setAttribute('aria-pressed',filtros.soFav);
+    renderGrade();
+    $('#vitrine').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+  $('#soFavoritos').addEventListener('click',alternarSoFav);
+  $('#btnFavoritos').addEventListener('click',alternarSoFav);
+
+  // delegação: favoritos, chips, regiões, filtros rápidos
+  document.addEventListener('click',e=>{
+    const f = e.target.closest('[data-fav]');
+    if(f){
+      alternarFav(f.dataset.fav);
+      if(f.classList.contains('btn')) f.textContent = favoritos.includes(f.dataset.fav)?'Salvo nos favoritos':'Salvar nos favoritos';
+      if(filtros.soFav) renderGrade();
+      return;
+    }
+    const rm = e.target.closest('[data-remove]');
+    if(rm){
+      const k = rm.dataset.remove;
+      if(k==='soFav'){ filtros.soFav=false; $('#soFavoritos').setAttribute('aria-pressed','false'); $('#btnFavoritos').setAttribute('aria-pressed','false'); }
+      else { filtros[k]=''; const el=$('#f'+cap(k)); if(el) el.value=''; }
+      if(k==='finalidade'){ $('#fFinalidade').value='venda'; atualizarFaixas(); }
+      if(k==='cidade') atualizarBairros();
+      renderGrade();
+      return;
+    }
+    if(e.target.closest('#limparTudo')){ limparFiltros(); return; }
+
+    const reg = e.target.closest('[data-regiao]');
+    if(reg){
+      filtros.bairro = reg.dataset.regiao;
+      $('#fBairro').value = reg.dataset.regiao;
+      renderGrade();
+      return;
+    }
+    const cat = e.target.closest('[data-categoria]');
+    if(cat){
+      filtros.tipo = cat.dataset.categoria;
+      $('#fTipo').value = cat.dataset.categoria;
+      renderGrade();
+      $('#vitrine').scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    const rap = e.target.closest('[data-filtro-rapido]');
+    if(rap){
+      filtros.finalidade = rap.dataset.filtroRapido;
+      $('#fFinalidade').value = rap.dataset.filtroRapido;
+      atualizarFaixas();
+      filtros.preco = '';
+      renderGrade();
+    }
+  });
+
+  // detalhe
+  $('#fecharDetalhe').addEventListener('click',()=>{
+    if(location.hash.startsWith('#imovel/')) history.back(); else fecharDetalhe();
+  });
+  window.addEventListener('hashchange',rotear);
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    if($('#detalhe').classList.contains('aberto')){
+      if(location.hash.startsWith('#imovel/')) history.back(); else fecharDetalhe();
+    } else if(menu.classList.contains('aberto')) fecharMenu();
+  });
+
+  // formulário → WhatsApp (demonstração sem backend)
+  $('#formContato').addEventListener('submit',e=>{
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const msg = `Olá! Meu nome é ${d.get('nome')}.\nInteresse: ${d.get('interesse')}\nTelefone: ${d.get('telefone')}\n\n${d.get('mensagem')||''}`.trim();
+    window.open(zapUrl(msg),'_blank','noopener');
+  });
+
+  $('#linkPrivacidade').addEventListener('click',e=>{
+    e.preventDefault();
+    alert('Espaço reservado para a Política de Privacidade.\n\nNa versão final entra o texto real, informando quais dados são coletados pelo formulário e como são usados (exigido pela LGPD).');
+  });
+}
+
+/* ---------- arte das seções ---------- */
+function renderArtes(){
+  $('#heroArte').innerHTML  = cena('apartamento','hero-principal',1);
+  $('#sobreArte').innerHTML = cena('casa','sobre-equipe',2);
+  $('#mapaArte').innerHTML  = cenaRegiao(CONFIG.cidade);
+}
+
+/* ---------- início ---------- */
+aplicarConfig();
+montarSelects();
+renderArtes();
+renderCategorias();
+renderDestaque();
+renderRegioes();
+renderGrade();
+ligarEventos();
+ligarParallax();
+ligarReveal();
+ligarContadores();
+rotear();
+
+})();
+</script>
+</body>
+</html>
